@@ -1,11 +1,11 @@
-# Horizon
+# horizon-sdlc-kit
 
 Lean, reusable 4-agent SDLC kit for AI-assisted software delivery. Built around **GitHub Issues + Projects**, a **2-lane risk workflow**, **CI-first verification**, and **compact 4-line handoffs** to keep token usage low without sacrificing quality.
 
 ## Layout
 
 ```text
-horizon/
+horizon-sdlc-kit/
 ├── VERSION                        # Semantic version (3.3.0)
 ├── skills/horizon-sdlc/SKILL.md   # Single source of truth for agent rules
 ├── docs/
