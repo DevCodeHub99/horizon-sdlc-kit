@@ -29,6 +29,20 @@ horizon-sdlc-kit/
     └── sync.sh                    # Sync skill into agent folders (macOS / Linux)
 ```
 
+## One-Prompt OpenBot Setup
+
+Paste this single prompt into any OpenBot agent to set up the entire 4-agent **Horizon** team automatically:
+
+```text
+Set up the Horizon SDLC v3.3.0 team from https://github.com/DevCodeHub99/horizon-sdlc-kit.git using docs/openbot-setup.md:
+1. Clone the repo into the OpenBot shared folder (or pull if it already exists).
+2. Read agents/*.json and reuse matching existing agents or create the 4 missing ones: Engineering Lead (L0-L1), Full Stack Engineer (L2-L3), Quality Engineer (read-only L0-L1), and Platform Engineer (L0-L1, manual prod promotion).
+3. Run scripts/sync.ps1 (Windows) or scripts/sync.sh (macOS/Linux) to install skills/horizon-sdlc/SKILL.md into all 4 agents.
+4. Create or update a team channel named "Horizon SDLC", add all 4 agents, and apply the channel instructions from docs/openbot-setup.md.
+5. Keep production deployments, scope changes, and destructive actions behind manual human approval.
+6. Return a short summary with what was created/reused, synced skill paths, and any remaining gaps.
+```
+
 ## Quick Start
 
 For the full OpenBot walkthrough (creating the 4 agents, syncing skills, setting up the channel, and running your first smoke test), see **[docs/openbot-setup.md](docs/openbot-setup.md)**.
