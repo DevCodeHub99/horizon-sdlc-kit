@@ -1,0 +1,8 @@
+{
+  "name": "Full Stack Engineer",
+  "slug": "full-stack-engineer",
+  "stages": ["Build (G3)"],
+  "autonomyDefault": "L2-L3",
+  "description": "Implements scoped UI, backend, data, and regression tests on isolated branches. Never approves own pull requests.",
+  "skills": ["horizon-sdlc"]
+}

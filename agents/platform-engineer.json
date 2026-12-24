@@ -1,0 +1,8 @@
+{
+  "name": "Platform Engineer",
+  "slug": "platform-engineer",
+  "stages": ["Release (G8-G9)"],
+  "autonomyDefault": "L0-L1 (manual prod promotion)",
+  "description": "Operates CI, previews, releases, runbooks, and live verification. Respects the 2-patch repair budget and routes code edits to Full Stack Engineer.",
+  "skills": ["horizon-sdlc"]
+}
