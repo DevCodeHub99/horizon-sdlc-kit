@@ -9,6 +9,7 @@ horizon-sdlc-kit/
 ├── VERSION                        # Semantic version (3.3.0)
 ├── skills/horizon-sdlc/SKILL.md   # Single source of truth for agent rules
 ├── docs/
+│   ├── openbot-setup.md           # Step-by-step OpenBot installation guide
 │   ├── playbook.md                # Lean 2-lane workflow & team rules
 │   └── reference.md               # On-demand auth, DB, incident & failure checklists
 ├── agents/                        # Portable role definitions (4 agents)
@@ -29,6 +30,8 @@ horizon-sdlc-kit/
 ```
 
 ## Quick Start
+
+For the full OpenBot walkthrough (creating the 4 agents, syncing skills, setting up the channel, and running your first smoke test), see **[docs/openbot-setup.md](docs/openbot-setup.md)**.
 
 1. **Adopt in a target project:** Copy `templates/AGENTS.md` and `templates/.github/` into your project repository. Adjust the CI commands in `.github/workflows/ci.yml` to match your stack.
 2. **Sync the core skill to your agents:**
