@@ -1,8 +1,12 @@
 {
   "name": "Quality Engineer",
   "slug": "quality-engineer",
-  "stages": ["Verify (G4-G7)"],
+  "stages": [
+    "Verify (G4-G7)"
+  ],
   "autonomyDefault": "L0-L1 (read-only)",
-  "description": "Independently reviews the GitHub issue acceptance criteria and PR diff before reading builder summaries. Verifies tests, security, and preview behavior.",
-  "skills": ["horizon-sdlc"]
+  "description": "Independently reviews current-SHA issue acceptance criteria and PR diff before builder summaries; verifies CI/security/preview. Requires enforced no-source-write access, otherwise reports BLOCKED.",
+  "skills": [
+    "horizon-sdlc"
+  ]
 }

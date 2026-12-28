@@ -1,0 +1,50 @@
+name: Horizon Kit CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: kit-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: python3 scripts/validate.py
+      - run: bash -n scripts/sync.sh
+      - name: Validate workflow YAML syntax
+        run: |
+          ruby -ryaml -e 'ARGV.each { |p| YAML.safe_load_file(p, aliases: false) }' .github/workflows/kit-ci.yml templates/.github/workflows/ci.yml
+  windows-sync:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - shell: pwsh
+        run: |
+          $target = Join-Path $env:RUNNER_TEMP 'horizon-test-agent'
+          $dest = Join-Path $target '.agents/skills/horizon-sdlc'
+          New-Item -ItemType Directory -Path $dest -Force | Out-Null
+          Set-Content -LiteralPath "$dest/SKILL.md" -Value "old skill"
+          Set-Content -LiteralPath "$dest/unrelated.md" -Value "preserve"
+          ./scripts/sync.ps1 -TargetDirs $target
+          $files = @('SKILL.md','references/playbook.md','references/security.md','references/reference.md','references/autonomy.md','references/technology.md')
+          $before = @{}
+          foreach ($file in $files) {
+            if ((Get-FileHash "skills/horizon-sdlc/$file").Hash -ne (Get-FileHash "$dest/$file").Hash) { throw "Skill mismatch: $file" }
+            $before[$file] = (Get-Item "$dest/$file").LastWriteTimeUtc.Ticks
+          }
+          ./scripts/sync.ps1 -TargetDirs $target
+          foreach ($file in $files) {
+            if ((Get-Item "$dest/$file").LastWriteTimeUtc.Ticks -ne $before[$file]) { throw "Unexpected rewrite: $file" }
+          }
+          if ((Get-Content "$dest/unrelated.md") -ne "preserve") { throw 'Unrelated file changed' }
+          if (@(Get-ChildItem "$target/.horizon-backups" -Filter SKILL.md -Recurse).Count -ne 1) { throw 'Backup missing or duplicated' }

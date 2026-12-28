@@ -1,34 +1,30 @@
+# Node starter only. Adapt commands explicitly to the target project's stack.
+# Every selected required check must exist; missing commands fail closed.
 name: CI
-
 on:
   pull_request:
   push:
     branches: [main]
-
 permissions:
   contents: read
-
+concurrency:
+  group: horizon-ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          node-version: 22
-
-      - name: Install dependencies
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install locked dependencies
         run: npm ci
-
-      - name: Typecheck
-        run: npm run typecheck --if-present
-
-      - name: Lint
-        run: npm run lint --if-present
-
-      - name: Test
-        run: npm test --if-present
-
-      - name: Build
-        run: npm run build --if-present
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build

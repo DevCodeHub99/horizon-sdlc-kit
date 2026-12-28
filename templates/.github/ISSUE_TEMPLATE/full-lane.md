@@ -14,6 +14,9 @@ Who needs what, and why?
 ## Scope & Exclusions
 - Included:
 - Excluded:
+- Operating profile / authorized boundaries:
+- Technology decision or existing stack (only if relevant):
+- Consequential owner decision or BLOCKED item:
 
 ## Acceptance Criteria
 - [ ] AC1 (happy path)
@@ -23,3 +26,10 @@ Who needs what, and why?
 ## Test & Rollback Plan
 - Test environment / commands:
 - Rollback note:
+
+## Gate evidence and approvals
+- Current PR/revision:
+- Required checks and independent review evidence:
+- Incident ID / repair budget (if applicable):
+- Competent owner design review (high-stakes only):
+- Human merge / production approval (exact action, target, SHA/artifact; pending until granted):
